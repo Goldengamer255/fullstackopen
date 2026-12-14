@@ -15,6 +15,8 @@ const App = () => {
 
   const [selected, setSelected] = useState(0)
   const [vote, setVote] = useState(Array(anecdotes.length).fill(0))
+  const highestVote = Math.max(...vote)
+  const highestIndex = vote.indexOf(highestVote)
 
   const handleVote = () => {
     const copy = [...vote]
@@ -24,12 +26,16 @@ const App = () => {
 
   return (
       <div>
-        <p>{anecdotes[selected]}</p>
-        <p>{vote[selected]}</p>
-        <div>
-          <button onClick={handleVote}>vote</button>
-          <button onClick={()=> setSelected(Math.floor(Math.random() * anecdotes.length))}>next anecdote</button>
-        </div>
+      <div>
+        <h1>Anecdote of the day</h1>
+        <p>{anecdotes[selected]}<br />has {vote[selected]} votes</p>
+        <button onClick={handleVote}>vote</button>
+        <button onClick={()=> setSelected(Math.floor(Math.random() * anecdotes.length))}>next anecdote</button>
+      </div>
+      <div>
+        <h1>Anecdote with the most votes</h1>
+        <p>{anecdotes[highestIndex]}<br />has {highestVote} votes</p>
+      </div>
       </div>
   )
 }
